@@ -1,0 +1,387 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* * Specific styles of signin component
+ 
+
+ * General styles*/
+ 
+/*body, html {
+    height: 100%;
+    background-repeat: no-repeat;
+    background-image: linear-gradient(rgb(229, 255, 223), rgb(244, 244, 250));
+    background-image: linear-gradient(rgb(229, 255, 223), rgb(226, 259, 228));
+}*/
+
+/*.card-container.card {
+    width: 350px;
+    padding: 40px 40px;
+}
+
+.btn {
+    font-weight: 700;
+    height: 36px;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+}
+*/
+
+/* * Card component*/
+ 
+/*.card {
+    background-color: #F7F7F7;
+     just in case there no content
+    padding: 20px 25px 30px;
+    margin: 0 auto 25px;
+    margin-top: 20px;
+    margin-bottom: 200px;
+     shadows and rounded borders 
+    -moz-border-radius: 2px;
+    -webkit-border-radius: 2px;
+    border-radius: 2px;
+    -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+    -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+}
+
+.profile-img-card {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 10px;
+    display: block;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+}
+*/
+
+/* * Form styles*/
+ 
+/*.profile-name-card {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0 0;
+    min-height: 1em;
+}
+
+.reauth-email {
+    display: block;
+    color: #404040;
+    line-height: 2;
+    margin-bottom: 40px;
+    font-size: 24px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}*/
+/*
+.form-signin #inputEmail,
+.form-signin #inputPassword {
+    direction: ltr;
+    height: 44px;
+    font-size: 16px;
+}
+
+.form-signin input[type=email],
+.form-signin input[type=password],
+.form-signin input[type=text],
+.form-signin button {
+    width: 100%;
+    display: block;
+    margin-bottom: 10px;
+    z-index: 1;
+    position: relative;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.form-signin .form-control:focus {
+    border-color: rgb(104, 145, 162);
+    outline: 0;
+    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgb(104, 145, 162);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgb(104, 145, 162);
+}
+*/
+/*.btn-signin {
+    background-color: #4d90fe; 
+    background-color: rgb(104, 145, 162);
+    background-color: rgb(138,43,226);
+    background: linear-gradient(rgb(104, 145, 162), rgb(12, 97, 33));
+    padding: 0px;
+    font-weight: 700;
+    font-size: 14px;
+    height: 36px;
+    -moz-border-radius: 3px;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    border: none;
+    -o-transition: all 0.218s;
+    -moz-transition: all 0.218s;
+    -webkit-transition: all 0.218s;
+    transition: all 0.218s;
+}
+
+    .btn-signin:hover,
+    .btn-signin:active,
+    .btn-signin:focus {
+        background-color: rgb(138,43,226);
+    }
+
+.forgot-password {
+    color: rgb(104, 145, 162);
+}*/
+
+/*    .forgot-password:hover,
+    .forgot-password:active,
+    .forgot-password:focus {
+        color: rgb(12, 97, 33);
+    }
+
+.login {
+    margin: auto;
+    width: 320px;
+    height: 200px;
+    margin-top: 0px;
+    position: relative;
+}
+
+.fields {
+    margin: 0 auto;
+    width: 270px;
+    height: 100px;
+}
+
+    .fields input {
+        font-size: 1em;
+        width: 100%;
+        height: 46%;
+        margin-top: 2px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        border: 0px;
+        box-sizing: border-box;
+        padding-left: 30px;
+    }
+
+label {
+    position: relative;
+}
+
+.form-control {
+    margin: 0 auto;
+}
+
+label::after {
+    font-family: FontAwesome;
+    float: left;
+    padding-top: 5px;
+    margin-left: -1.5em;
+    content: "\f007";
+    color: #000;
+    left: 10px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+label:nth-child(2)::after {
+    content: "\f13e";
+}
+
+footer {
+    text-align: center;
+    margin-top: -50px;
+}*/
+* {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins",sans-serif;
+}
+
+body {
+    background: linear-gradient(45deg,#fff,#fff);
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container-form {
+    background: #fff;
+    max-width: 450px;
+    min-height: 35vh;
+    padding: 2rem;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+    border-radius: 8px;
+}
+
+main h2 {
+    font-weight: 600;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+    main h2::before {
+        content: "";
+        position: absolute;
+        height: 4px;
+        width: 25px;
+        bottom: 3px;
+        left: 0;
+        border-radius: 8px;
+        background: linear-gradient(45deg,#8e2de2,#4a00e0);
+    }
+
+section {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.input-field {
+    position: relative;
+}
+
+section .input-field:first-child {
+    margin-bottom: 1.5rem;
+}
+
+#botao {
+    margin-top: 60px;
+}
+
+.input-field .underline::before {
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 100%;
+    bottom: -5px;
+    left: 0;
+    background: rgba(0,0,0,0.2);
+}
+
+.input-field .underline::after {
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 100%;
+    bottom: -5px;
+    left: 0;
+    background: linear-gradient(45deg,#8e2de2,#4a00e0);
+    transform: scale(0);
+    transition: all .4s ease-in-out;
+    transform-origin: left;
+}
+
+.input-field .input:focus ~ .underline::after {
+    transform: scaleX(1);
+}
+
+.input-field .input {
+    outline: none;
+    font-size: 0.9rem;
+    color: rgba(0,0,0,0.7)
+}
+
+    .input-field .input::placeholder {
+        color: rgba(0,0,0,0.7);
+    }
+
+section button[type="submit"] {
+    margin-top: 2rem;
+    padding: 0.4rem;
+    background: linear-gradient(45deg,#4776e6,#8e54e9);
+    cursor: pointer;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 300;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+    section button[type="submit"]:hover {
+        letter-spacing: 0.5px;
+        background: linear-gradient(45deg,#4776e6,#8e54e9);
+    }
+
+
+
+
+
+/*@media (max-width: 760px) {
+    .card {
+        margin-left: 100px;
+    }
+
+    footer {
+        margin-top: -70px;
+    }
+}
+
+@media (min-width: 420px) {
+    .container{
+        max-width:100% !important;
+    }
+    .card-container.card {
+        width:300px;
+        display:flex;
+        justify-content:center;
+     
+    }
+
+    footer {
+        text-align: center;
+    }
+
+    .fields {
+       width:50% !important;
+    }
+
+    .btn-primary {
+        width: 150px;
+        margin: 0 auto;
+    }*/
+
+@media (min-width: 430px) and (max-width: 768px) {
+    .container-form {
+        background: #fff;
+        width: 70%;
+        min-height: 80px;
+        padding: 2rem;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+        border-radius: 8px;
+    }
+
+    .input-field input {
+        width: 90%;
+    }
+}
+
+
+@media (min-width: 320px) and (max-width: 425px) {
+    .container-form {
+        background: #fff;
+        width: 65%;
+        min-height: 50px;
+        padding: 2rem;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+        border-radius: 8px;
+    }
+    .input-field input{
+        width:90%;
+    }
+}
+
+

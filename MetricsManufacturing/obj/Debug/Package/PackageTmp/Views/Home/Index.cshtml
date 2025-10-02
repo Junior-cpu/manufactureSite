@@ -1,0 +1,237 @@
+﻿@using PagedList.Mvc
+@model PagedList.IPagedList<MetricsManufacturing_Base.Entidades.Imagem>
+@{
+    ViewBag.Title = "Home Page";
+}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="~/Content/imagens.css" rel="stylesheet" />
+<link href="~/Content/home.css" rel="stylesheet" />
+
+
+<main>
+    <section class="row" aria-labelledby="aspnetTitle">
+        <div style="display:flex;align-items:center">
+
+            <h1 id="title"><img src="~/Imagens/items.png" height="50" /></h1>
+
+            <p class="lead" style="margin-top:40px;margin-left:20px">Portal Manufatura Sorocaba</p>
+        </div>
+
+    </section>
+
+
+    <div class="row rows" style="display: flex; justify-content: space-around; width: 100%; background: #F6F9FF" id="links">
+        <section class="ajuste" aria-labelledby="gettingStartedTitle">
+            <ul class="menu" style="box-shadow: 0px 6px 6px -5px #353b3F;">
+                <li>
+                    <p>
+                        Gestão de Pessoas
+                        <img src="~/Imagens/arrow-down.png" style="filter: invert(95%) sepia(100%) saturate(0%) hue-rotate(40deg) brightness(104%) contrast(105%);" />
+                    </p>
+
+
+                    <ul class="submenu person">
+                        <li><a href="https://insighttwo.flex.com/#/site/LSAO/views/ABS/Abs" target="_blank">ABS</a></li>
+                        <li><a href="https://insighttwo.flex.com/#/site/LSAO/views/Cota/Painel1" target="_blank">Cota JA</a></li>
+                        <li><a href="https://insighttwo.flex.com/#/site/LSAO/views/Head_Count/HC" target="_blank">Head Count</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/:x:/r/sites/SharePointIndustrial/_layouts/15/Doc.aspx?sourcedoc=%7B805368CC-ED42-4359-B59A-8E6ACD77B9F9%7D&file=ProgramFeriasManufatura.xlsm&action=default&mobileredirect=true&web=1" target="_blank">Férias</a></li>
+                        <li><a href="http://aloflex.sao.flextronics.com/" target="_blank">Alô Flex</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/sites/dldigitaltransfer/Lists/emprestimohc/AllItems.aspx?viewid=6d956f2f-ddec-4537-98f0-5c9f18006829" target="_blank">Formulário Empréstimo</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/:x:/r/sites/SharePointIndustrial/_layouts/15/Doc.aspx?sourcedoc=%7B2A37A998-5584-4C04-A65D-4A41AF68582E%7D&file=HE.xls&action=default&mobileredirect=true&web=1" target="_blank">Hora Extra</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/:x:/r/sites/SharePointIndustrial/_layouts/15/Doc.aspx?sourcedoc=%7B9F2074D9-A369-4B29-8C73-01A2C2DFA825%7D&file=troca%20de%20turno..xlsx&action=default&mobileredirect=true&web=1" target="_blank">Troca de turno</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+        </section>
+
+        <section class="ajuste" aria-labelledby="librariesTitle">
+
+            <ul class="menu" style="box-shadow: 0px 6px 6px -5px #353b3F;">
+                <li>
+                    <p>
+                        KPI
+                        <img src="~/Imagens/arrow-down.png" style="filter: invert(95%) sepia(100%) saturate(0%) hue-rotate(40deg) brightness(104%) contrast(105%);" />
+                    </p>
+                    <ul class="submenu kpi">
+                        <li><a href="https://insighttwo.flex.com/#/site/LSAO/views/Scrap/Scrap?:iid=1" target="_blank">Scrap</a></li>
+                        <li><a href="https://insighttwo.flex.com/#/site/LSAO/views/BonePile/BONEPILE?:iid=1" target="_blank">Bone</a></li>
+                        <li><a href="https://insighttwo.flex.com/#/site/LSAO/views/WipControl/Wip" target="_blank">Wip</a></li>
+                        <li><a href="#" target="_blank">OTB</a></li>
+                        <li><a href="https://insighttwo.flex.com/#/site/LSAO/workbooks/38907/views" target="_blank">DLE</a></li>
+                        <li><a href="https://insighttwo.flex.com/#/site/LSAO/views/WorkOrderAging/WORKORDER?:iid=1" target="_blank">WO</a></li>
+                        <li><a href="#">Métricas</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+        <section class="ajuste" aria-labelledby="hostingTitle">
+            <ul class="menu" style="box-shadow: 0px 6px 6px -5px #353b3F;">
+                <li>
+                    <p>
+                        Treinamentos
+                        <img src="~/Imagens/arrow-down.png" style="filter: invert(95%) sepia(100%) saturate(0%) hue-rotate(40deg) brightness(104%) contrast(105%);" />
+                    </p>
+                    <ul class="submenu">
+                        <li><a href="#">Calendário Treinamento Mensal</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/sites/StaffMFG/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FStaffMFG%2FShared%20Documents%2FGeneral%2FPassivo%20Treinamentos&p=true&ga=1" target="_blank">Passivos de Treinamentos</a></li>
+                        <li><a href="#">Trilha de Carreira</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+        <section class="ajuste" aria-labelledby="hostingTitle">
+            <ul class="menu" style="box-shadow: 0px 6px 6px -5px #353b3F;">
+                <li>
+                    <p>
+                        Manda Bem
+                        <img src="~/Imagens/arrow-down.png" style="filter: invert(95%) sepia(100%) saturate(0%) hue-rotate(40deg) brightness(104%) contrast(105%);" />
+                    </p>
+                    <ul class="submenu manda">
+                        <li><a href="#">Evidências por Gestor</a></li>
+                        <li><a href="#">Manda Bem</a></li>
+                        <li><a href="#">10 Mandamentos</a></li>
+                        <li><a href="#">Fotos</a></li>
+                        <li><a href="#">Pilares</a></li>
+                        <li><a href="@Url.Action("Upload","Upload")">Templates</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+        <section class="ajuste" aria-labelledby="hostingTitle">
+            <ul class="menu" style="box-shadow: 0px 6px 6px -5px #353b3F;">
+                <li>
+                    <p>
+                        Nossos Clientes
+                        <img src="~/Imagens/arrow-down.png" style="filter: invert(95%) sepia(100%) saturate(0%) hue-rotate(40deg) brightness(104%) contrast(105%);" />
+                    </p>
+                    <ul class="submenu cliente">
+                        <li><a href="https://flextronics365.sharepoint.com/sites/portalmanufaturasorocaba/SitePages/Box.aspx" target="_blank">Box P09</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/sites/portalmanufaturasorocaba/SitePages/SMT.aspx" target="_blank">SMT</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/sites/portalmanufaturasorocaba/SitePages/HP-Box.aspx?csf=1&web=1&e=G1RcLM&CID=7acf33a4-b791-4624-84b5-b6449851b8b9" target="_blank">HP Box P12</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/sites/portalmanufaturasorocaba/SitePages/GSS.aspx" target="_blank">GSS</a></li>
+                        <li><a href="https://flextronics365.sharepoint.com/sites/portalmanufaturasorocaba/SitePages/Sinctronics.aspx" target="_blank">Sinctronics</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </div>
+    <div></div>
+    <br />
+    @*d-flex align-items-center justify-content-center*@
+
+    <div class="row fotos ">
+        <section class="col-md-12 d-flex justify-content-center" aria-labelledby="hostingTitle" style="box-shadow: inset 6px 6px 5px #F6F9FF; ">
+            <div class="carousel slide w-50" data-ride="carousel">
+                <div class="carousel-inner">
+                    @for (int i = 0; i < Model.Count(); i++)
+                    {
+                        var imagem = Model.ElementAt(i);
+                        var ativo = i == 0 ? "active" : "";
+                        var base64 = Convert.ToBase64String(imagem.Image);
+
+                        <div class="carousel-item @ativo" style="max-height:350px">
+                            <img src="data:image/jpeg;base64,@base64" class="d-block w-100" alt="@imagem.Nome" style="height:350px" />
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+    </div>
+    <br />
+    <br />
+    <div class="row" id="manager">
+        <div class="col-md-12 time">
+
+            <h4 style="text-align:center">Nosso Time</h4>
+        </div>
+        <section class="col-md-12" aria-labelledby="hostingTitle">
+            <div class="org-chart">
+                <div class="node1">
+                    <img class="veiga" src="~/Imagens/veiga.png" width="50" height="50" />
+                    <div class="title">
+                        Rogerio Veiga<br />
+                        <span>Sr Operation Manager</span>
+                    </div>
+                </div>
+            </div>
+            <div class="org-chart2 ">
+                <div class="col-md-3 node">
+
+                    <img class="cristiano" src="~/Imagens/cristiano.png" width="50" height="50"/>
+                    <div class="title">
+                        Cristiano Monteiro<br />
+                        <span>Production Manager</span>
+                    </div>
+
+                </div>
+
+                <div class="col-md-3 node isr">
+
+                    <img class="israel" src="~/Imagens/israel.png" width="50" height="50" />
+                    <div class="title">
+                        Israel Silva
+                        <br />
+                        <span>Production Manager</span>
+                    </div>
+
+                </div>
+                <div class="col-md-3 node jor">
+
+                    <img class="jorge" src="~/Imagens/jorge.png" width="50" height="50" />
+                    <div class="title">
+                        Jorge A.Silva<br />
+                        <span>Production Manager</span>
+                    </div>
+
+                </div>
+ 
+            </div>
+            <div class="org-chart2 coluna">
+                <div class="col-md-3 node lui">
+                    <img class="luiz" src="~/Imagens/luiz.png" width="50" height="50" />
+                    <div class="title">
+                        Luiz Gomes<br />
+                        <span>Production Manager</span>
+                    </div>
+                </div>
+                <div class="col-md-3 node ric" style="">
+                    <img class="ricardo" src="~/Imagens/ricardo.png" width="50" height="50" />
+                    <div class="title">
+                        Ricardo Rodrigues<br />
+                        <span>Production Manager</span>
+                    </div>
+                </div>
+                <div class="col-md-3 node val" style="">
+                    <img class="valeria" src="~/Imagens/valeria.png" width="50" height="50" />
+                    <div class="title">
+                        Valeria Leite<br />
+                        <span>Production Support Analyst</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+</main>
+
+<style>
+
+    .ajuste{
+        width:230px;
+    }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organograma</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsOrgChart/1.1.0/css/jsorgchart.min.css">
+    <style>
+        #orgChart {
+            width: 100%;
+            height: 500px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Organograma</h1>
+    <div id="orgChart"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsOrgChart/1.1.0/js/jsorgchart.min.js"></script>
+    <script>
+        // Dados do organograma
+        var chart_data = {
+            'name': 'CEO',
+            'children': [
+                {
+                    'name': 'CTO',
+                    'children': [
+                        { 'name': 'Engenheiro 1' },
+                        { 'name': 'Engenheiro 2' }
+                    ]
+                },
+                {
+                    'name': 'CFO',
+                    'children': [
+                        { 'name': 'Contador 1' },
+                        { 'name': 'Contador 2' }
+                    ]
+                }
+            ]
+        };
+
+        // Criando o organograma
+        var orgchart = new jsOrgChart(document.getElementById("orgChart"), {
+            data: chart_data,
+            nodeTitle: "name",  // Nome do nó
+            createNode: function (node, data) {
+                node.querySelector(".node-title").style.backgroundColor = "#007BFF"; // Cor do fundo do título
+                node.querySelector(".node-title").style.color = "#FFFFFF"; // Cor do texto
+            }
+        });
+    </script>
+</body>
+</html>

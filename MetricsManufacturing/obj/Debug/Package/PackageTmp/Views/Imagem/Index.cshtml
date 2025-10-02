@@ -1,0 +1,117 @@
+﻿@using PagedList.Mvc
+@model PagedList.IPagedList<MetricsManufacturing_Base.Entidades.Imagem>
+
+
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+@*<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/imagens.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+<link href="~/Scripts/googlematerial.css" rel="stylesheet" />
+<link href="~/Scripts/materialize/css/materialize.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/svg-with-js.min.css" rel="stylesheet" />*@
+
+
+<link href="~/Content/imagens.css" rel="stylesheet" />
+
+
+
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<link href="~/Scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="~/Scripts/googlematerial.css" rel="stylesheet" />
+<link href="~/Scripts/materialize/css/materialize.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/svg-with-js.min.css" rel="stylesheet" />
+<link href="~/Content/Pages/Home.css" rel="stylesheet" />
+<script src="~/Scripts/modernizr-2.8.3.js"></script>
+<script src="~/Scripts/materialize/js/materialize.min.js"></script>
+<script src="~/Scripts/fontawesome/js/all.min.js"></script>
+
+
+
+<nav class="mb-5">
+    <div class="nav-wrapper green darken-3">
+        <div class="col s12 p-2">
+            <a href="@Url.Action("Index","Home")" class="breadcrumb">Home</a>
+            @*<a href="@Url.Action("Index","User")" class="breadcrumb">Usuários</a>
+                <a href="#" class="breadcrumb">Delete</a>*@
+        </div>
+    </div>
+</nav>
+@if (TempData["Mensagem"] != null)
+{
+    <div class="alert alert-success alert-dismissible" role="alert">
+        foto adicionanda com sucesso!!
+    </div>
+}
+
+
+@if (TempData["Mensagem1"] != null)
+{
+    <div class="alert alert-danger alert-dismissible" role="alert">
+        foto deletada com sucesso!!
+    </div>
+}
+
+<div class="container">
+    <div style="margin-top:20px !important">
+        <a class='dropdown-trigger #F6F9FF green-text' style="font-size:3rem;margin-left:3%" href="#" data-target='ddcreate'><i class="fas fa-folder-plus large"></i></a>
+        <p>
+            <!-- Dropdown Structure -->
+            <ul id='ddcreate' class='dropdown-content tabs-fixed-width mt-lg-4'>
+                <li  style="word-spacing:15px"><a href="@Url.Action("Create", "Imagem")"><i class="fas fa-image"></i>
+                      <span>add</span>
+                      </a></li>
+            </ul>
+        </p>
+
+    </div>
+
+    <section class="row" aria-labelledby="aspnetTitle">
+        <div class="" style="display:flex;flex-wrap:wrap">
+
+            @foreach (var p in Model)
+            {
+                <div style="display:flex;flex-wrap:wrap">
+                    @Html.Partial("_Lista", p)
+
+                </div>
+            }
+        </div>
+
+    </section>
+
+</div>
+
+
+
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>*@
+<script>
+    function toggleAlertCustom(show) {
+        var alertCustom = document.querySelector('.alert');
+        alertCustom.style.display = show ? 'block' : 'none';
+    }
+    setTimeout(function () {
+        toggleAlertCustom()
+
+    }, 5000);
+</script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        /*    M.AutoInit();*/
+        $('.dropdown-trigger').dropdown();
+        if ($("#btnsettings").length) {
+            $("#btnsettings").on('click', function () {
+                $(".ddpsettings").toggle();
+            });
+        }
+    });
+</script>
+
+
+

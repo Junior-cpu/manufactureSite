@@ -1,0 +1,149 @@
+﻿
+@model MetricsManufacturing.Models.UsuarioModel
+
+@{
+    ViewBag.Title = "Settings - New Client";
+    Layout = null;
+}
+<link href="~/Scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+<link href="~/Scripts/googlematerial.css" rel="stylesheet" />
+<link href="~/Scripts/materialize/css/materialize.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/svg-with-js.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<nav>
+    <div class="nav-wrapper green darken-3">
+        <div class="col s12">
+            <a href="@Url.Action("Index","Home")" class="breadcrumb">Home</a>
+            <a href="@Url.Action("Index", "User")" class="breadcrumb">Usuários</a>
+            <a href="/Client/Create" class="breadcrumb">Novo Usuário</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container white">
+    @if (TempData["MensagemSucesso"] != null)
+    {
+        <div class="toast align-items-center bg-success text-white border-0 text-center fw-bold " role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="position-absolute">
+                <div class="toast-body align-items-center alig text-center">
+                    @TempData["MensagemSucesso"]
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+    <div class="card">
+        <div class="card-title center">
+            ADD NEW USER
+        </div>
+        <div class="card-panel">
+
+            @using (Html.BeginForm("Create", "User", FormMethod.Post, new { role = "form", id = "OptionForm" }))
+            {
+                @*@Html.AntiForgeryToken()*@
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="row">
+                    <div class="input-field col s12 m4 l4">
+                        <i class="fas fa-user-tie  prefix"></i>
+                        @*@Html.EditorFor(model => model.user.Nome, new { htmlAttributes = new { @class = "form-control validate", @required = "required"  } })
+                            @Html.LabelFor(model => model.user.Nome, htmlAttributes: new { @class = "control-label col-md-2" })
+                            @Html.ValidationMessageFor(model => model.user.Nome, "", new { @class = "text-danger" })*@
+                        @*<label for="maquina">Maquina:</label>*@
+                        <input type="text" class="form-control" id="nome" style="text-transform:uppercase;width:250px" ; placeholder="nome">
+                        @*@Html.TextBoxFor(model => model.user.Nome, new { id = "nome", @class = "form-control", @placeholder = "Grupo", @required = "required" })*@
+                        @Html.ValidationMessageFor(model => model.user.Nome, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="input-field col s12 m4 l4">
+                        <i class="fas fa-user-tie prefix"></i>
+                        @*@Html.EditorFor(model => model.user.Userflex, new { htmlAttributes = new { @class = "form-control validate", @required = "required" } })
+                            @Html.LabelFor(model => model.user.Userflex, htmlAttributes: new { @class = "control-label col-md-2"})
+                            @Html.ValidationMessageFor(model => model.user.Userflex, "", new { @class = "text-danger" })*@
+                        <input type="text" class="form-control" id="user" style="text-transform:uppercase;width:250px" ; placeholder="usuario flex">
+                        @*@Html.TextBoxFor(model => model.user.Userflex, new { id = "user", @class = "form-control", @placeholder = "Grupo", @required = "required" })*@
+                        @Html.ValidationMessageFor(model => model.user.Userflex, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="input-field col s12 m4 l4">
+                        <i class="fas fa-hammer prefix"></i>
+                        @*@Html.EditorFor(model => model.user.Role, new { htmlAttributes = new { @class = "form-control validate", @required = "required" } })
+                            @Html.LabelFor(model => model.user.Role, htmlAttributes: new { @class = "control-label col-md-2" })
+                            @Html.ValidationMessageFor(model => model.user.Role, "", new { @class = "text-danger" })*@
+                        <input type="text" class="form-control" id="role" style="text-transform:uppercase;width:250px" ; placeholder="role">
+                        @*@Html.TextBoxFor(model => model.user.Role, new { id = "role", @class = "form-control", @placeholder = "Grupo", @required = "required" })*@
+                        @Html.ValidationMessageFor(model => model.user.Role, "", new { @class = "text-danger" })
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <input type="submit" value="Create" class="btn green waves-effect waves-light white-text" />
+                            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn green waves-effect waves-light" })
+                        </div>
+                    </div>
+                </div>
+            }
+            <div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $(function () {
+            $(document).on('submit', '#OptionForm', AjaxResponse);
+            //toast()
+        });
+    });
+</script>
+<script type="text/javascript">
+            function AjaxResponse() {
+                var nome = $('#nome').val();
+                var user = $('#user').val();
+                var role = $('#role').val();
+                var message = '@TempData["MensagemSucesso"]';
+                //if (message != null || message1 != null || message2 != null) {
+
+                //    $('.toast').toast('show')
+                //}
+
+                    event.preventDefault();
+                    $.ajax({
+                            url: "@Url.Action("Create", "User")",
+                        type: "POST",
+
+                        data: { nome: nome, user: user,role:role},
+                            success: function (data) {
+
+                                alerta("success", "OK", " Cadastrado com sucesso")
+                                setTimeout(function () {
+                                    location.href = "javascript:history.back()";
+                                    window.location = document.referrer;
+
+                                }, 1000);
+
+
+                            },
+                            error: function (data) {
+                                console.log("Endpoint GET request error");
+                                // console.log(error_data)
+                            }
+                    });
+            }
+
+</script>
+
+<script type="text/javascript">
+    function alerta(type, title, mensagem) {
+        Swal.fire({
+            type: type,
+            title: ' Cadastrado com Sucesso',
+            text: '',
+            icon: 'success',
+            showCloseButton: true,
+            timer: 3000,
+
+        })
+    }
+</script>

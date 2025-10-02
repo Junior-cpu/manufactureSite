@@ -1,0 +1,122 @@
+﻿@model IEnumerable<MetricsManufacturing_Base.Entidades.UploadModel>
+@{
+    ViewBag.Title = "Create";
+    Layout = null;
+}
+
+
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<link href="~/Scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="~/Scripts/googlematerial.css" rel="stylesheet" />
+<link href="~/Scripts/materialize/css/materialize.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/svg-with-js.min.css" rel="stylesheet" />
+<link href="~/Content/Pages/Home.css" rel="stylesheet" />
+<script src="~/Scripts/modernizr-2.8.3.js"></script>
+<script src="~/Scripts/materialize/js/materialize.min.js"></script>
+<script src="~/Scripts/fontawesome/js/all.min.js"></script>
+@Styles.Render("~/Content/css")
+
+<link href="~/Scripts/Datatable/dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/Datatable/dataTables.min.js"></script>
+
+<nav class="mb-3">
+    <div class="nav-wrapper green darken-3">
+        <div class="col s12" style="padding:5px">
+
+            <a href="@Url.Action("Index","Home")" class="breadcrumb">Home</a>
+            <p class="">Usuários</p>
+            <p class="">Delete</p>
+
+        </div>
+    </div>
+</nav>
+
+<h3 style="text-align:center;margin-bottom:30px">Upload PowerPoint</h3>
+
+
+<div class="container">
+
+
+    <div class="card-panel" style="max-width:100% !important;overflow: scroll;overflow: auto">
+        <!-- Dropdown Trigger -->
+        <!--<a class='dropdown-trigger white green-text' style="font-size:3rem;margin-left:3%" href="#" data-target='ddcreate'><i class="fas fa-folder-plus large"></i></a>
+        <p>-->
+            <!-- Dropdown Structure -->
+            <!--<ul id='ddcreate' class='dropdown-content tabs-fixed-width'>
+                <li><a href="@Url.Action("Create", "User")"><i class="fas fa-user-plus"></i>Create</a></li>
+            </ul>
+        </p>-->
+        <table class="table striped highlight centered">
+            <thead>
+                <tr>
+                    <th>Nome do Arquivo</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var file in Model)
+                {
+                    <tr>
+                        <td>@file.FileName</td>
+                        <td>
+                            @Html.ActionLink("baixar", "Download", new { id = file.Id }, new { @class = "btn white waves-effect waves-light editbtn" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+
+@*<table class="table">
+    <thead>
+        <tr>
+            <th>Nome do Arquivo</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var file in Model)
+        {
+            <tr>
+                <td>@file.FileName</td>
+                <td>
+                    @Html.ActionLink("baixar", "Download", new { id = file.Id })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>*@
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".deletebtn").html("<i class='far fa-trash-alt'></i>");
+        $(".editbtn").html("<i class='fas fa-download'></i>");
+
+        $('.table').DataTable({
+            responsive: true,
+            columnDefs: [
+                {
+                    targets: -1,
+                    className: 'dt-body-right',
+
+                }
+            ]
+        });
+        $('select').formSelect();
+
+    });
+
+</script>
+
+
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Message
+    </div>
+}

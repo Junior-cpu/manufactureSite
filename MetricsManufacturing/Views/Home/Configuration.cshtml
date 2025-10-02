@@ -1,0 +1,93 @@
+﻿
+@{
+    ViewBag.Title = "Configuration";
+}
+
+<h2>Configuration</h2>
+
+
+@model IEnumerable<MetricsManufacturing_Base.Entidades.Usuario>
+
+@{
+    ViewBag.Title = "Settings - Clients";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<nav>
+    <div class="nav-wrapper green darken-3">
+        <div class="col s12">
+            <a href="#!" class="breadcrumb">Settings</a>
+            <a href="/Client" class="breadcrumb">Clients</a>
+        </div>
+    </div>
+</nav>
+
+
+<div class="container white">
+    <div class="card">
+        <div class="card-title center">
+            Manager Clients
+        </div>
+        <div class="card-panel" style="max-width:100% !important;overflow: scroll;overflow: auto">
+            <!-- Dropdown Trigger -->
+            <a class='dropdown-trigger white green-text' style="font-size:3rem;margin-left:3%" href='#' data-target='ddcreate'><i class="fas fa-folder-plus large"></i></a>
+            <p>
+                <!-- Dropdown Structure -->
+                <ul id='ddcreate' class='dropdown-content tabs-fixed-width'>
+                    <li><a href="/Client/Create"><i class="fas fa-file-alt right"></i>Create</a></li>
+                </ul>
+            </p>
+            <table class="table striped highlight centered">
+                <thead>
+                    <tr>
+                        <th scope='col'>
+                            Chave
+                        </th>
+                        <th scope='col'>
+                            Client
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.No)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.client)
+                            </td>*@
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", new { }, new { @class = "btn green waves-effect waves-light editbtn" })
+                            @Html.ActionLink("Delete", "Delete", new { }, new { @class = "btn red waves-effect waves-light deletebtn" })
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".deletebtn").html("<i class='far fa-trash-alt'></i>");
+        $(".editbtn").html("<i class='far fa-edit'></i>");
+
+        $('.table').DataTable({
+            responsive: true,
+            columnDefs: [
+                {
+                    targets: -1,
+                    className: 'dt-body-right',
+
+                }
+            ]
+        });
+        $('select').formSelect();
+    });
+
+</script>
+

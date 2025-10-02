@@ -1,0 +1,79 @@
+﻿#bt_green, #bt_red {
+    font-family: ITCAvantGardeStd-Bk !important;
+    color: white;
+    font-weight: bold;
+    background: none;
+    width: 240px;
+    height: 42px;
+    border: none;
+}
+
+#bt_yellow{
+    font-family: ITCAvantGardeStd-Bk !important;
+    color: black;
+    font-weight: bold;
+    background: none;
+    width: 200px;
+    height: 42px;
+    border: none;
+}
+
+
+th {
+    padding: 0px 0px;
+}
+.grey.lighten-3 {
+    max-width:100px;
+    text-align: center;
+}
+.select-wrapper input.select-dropdown{
+    width:90%;
+    text-align:center;
+}
+
+.select-wrapper input.select-dropdown{
+    margin-right:10px;
+    cursor:pointer;
+}
+.select-wrapper{
+    cursor:pointer;
+}
+
+@media only screen and (max-width: 799px ) {
+    .logo {
+        display: none;
+    }
+    #logo{
+        display:none;
+    }
+}
+
+ 
+
+@media only screen and (max-width: 1440px) {
+    .logo1 {
+        display: none;
+    }
+}
+
+
+
+
+
+@media only screen and (max-width: 799px) {
+    .logo1 {
+        position: absolute;
+        display:block;
+        margin-top:-50px;
+        float: left !important;
+    }
+}
+
+
+@media only screen and (max-width: 799px) {
+    .centered {
+        overflow-x: scroll;
+    }
+}
+
+

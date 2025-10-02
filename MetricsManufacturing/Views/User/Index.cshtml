@@ -1,0 +1,121 @@
+﻿@model MetricsManufacturing.Models.UsuarioModel
+
+@{
+    ViewBag.Title = "Settings - Clients";
+    Layout = null;
+}
+
+@*<link href="~/Content/Site.css" rel="stylesheet" />*@
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<link href="~/Scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="~/Scripts/googlematerial.css" rel="stylesheet" />
+<link href="~/Scripts/materialize/css/materialize.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/svg-with-js.min.css" rel="stylesheet" />
+<link href="~/Content/Pages/Home.css" rel="stylesheet" />
+<script src="~/Scripts/modernizr-2.8.3.js"></script>
+<script src="~/Scripts/materialize/js/materialize.min.js"></script>
+<script src="~/Scripts/fontawesome/js/all.min.js"></script>
+@Styles.Render("~/Content/css")
+
+
+<nav>
+    <div class="nav-wrapper green darken-3">
+        <div class="col s12">
+            @*<a href="#!" class="breadcrumb">Configurações</a>*@
+            <a href="@Url.Action("Index", "Home")" class="breadcrumb" style="margin-left:20px">Home</a>
+        </div>
+    </div>
+</nav>
+
+<link href="~/Scripts/Datatable/dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/Datatable/dataTables.min.js"></script>
+<div class="container">
+
+
+    <div class="card-panel" style="max-width:100% !important;overflow: scroll;overflow: auto">
+        <!-- Dropdown Trigger -->
+        <a class='dropdown-trigger white green-text' style="font-size:3rem;margin-left:3%" href="#" data-target='ddcreate'><i class="fas fa-folder-plus large"></i></a>
+        <p>
+            <!-- Dropdown Structure -->
+            <ul id='ddcreate' class='dropdown-content tabs-fixed-width'>
+                <li><a href="@Url.Action("Create", "User")"><i class="fas fa-user-plus"></i>Create</a></li>
+            </ul>
+        </p>
+        <table class="table striped highlight centered" style="text-transform:uppercase">
+            <thead>
+                <tr>
+                    <th scope='col'>
+                        Nome
+                    </th>
+                    <th scope='col'>
+                        Userflex
+                    </th>
+               
+                    <th scope='col'>
+                        Role
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.list_users.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            @Model.list_users[i].Nome
+                        </td>
+                        <td>
+                            @Model.list_users[i].Userflex
+                        </td>
+                        @*<td>
+                            @Model.list_users[i].Nivel
+                        </td>*@
+                        <td>
+                            @Model.list_users[i].Role
+                        </td>
+                        <td>
+                            @Html.ActionLink("User", "UserUpdate", new { id = Model.list_users[i].Id, Nome = @Model.list_users[i].Nome, UserFlex = Model.list_users[i].Userflex, Role = Model.list_users[i].Role }, new { @class = "btn green waves-effect waves-light editbtn" })
+                            @Html.ActionLink("User", "UserDelete", new { id = Model.list_users[i].Id, Nome = @Model.list_users[i].Nome, UserFlex = Model.list_users[i].Userflex, Role = Model.list_users[i].Role }, new { @class = "btn red waves-effect waves-light deletebtn" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".deletebtn").html("<i class='far fa-trash-alt'></i>");
+        $(".editbtn").html("<i class='far fa-edit'></i>");
+
+        $('.table').DataTable({
+            responsive: true,
+            columnDefs: [
+                {
+                    targets: -1,
+                    className: 'dt-body-right',
+
+                }
+            ]
+        });
+        $('select').formSelect();
+
+    });
+
+</script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        M.AutoInit();
+        $('.dropdown-trigger').dropdown();
+        if ($("#btnsettings").length) {
+            $("#btnsettings").on('click', function () {
+                $(".ddpsettings").toggle();
+            });
+        }
+    });
+</script>
+

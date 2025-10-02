@@ -1,0 +1,330 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+* {
+   
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #F6F9FF;
+    height: 100vh;
+    width: 100%;
+/*    display: flex;*/
+    /*justify-content: center;*/
+ /*   align-items: center;*/
+    color: #434343;
+    font-size: 16px;
+}
+
+main.cards {
+    display: flex;
+    padding: 32px;
+}
+
+
+    main.cards section.card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        max-height: 468px;
+        margin-left: 32px;
+ 
+    }
+
+        main.cards section.card:first-child {
+            margin-left: 0;
+        }
+
+        main.cards section.card .icon {
+            width: 150px;
+            height: 150px;
+        }
+
+        main.cards section.card img {
+            width: 150px;
+            height: 150px;
+        }
+
+        main.cards section.card h3 {
+            font-size: 100%;
+            margin: 16px 0;
+        }
+
+        main.cards section.card span {
+            font-weight: 300;
+            max-width: 240px;
+            font-size: 70%;
+            margin-bottom: 16px;
+            margin-top: 10px;
+        }
+
+        main.cards section.card button {
+            padding: 0.5rem 1rem;
+            text-transform: uppercase;
+            border-radius: 32px;
+            border: 0;
+            cursor: pointer;
+            font-size: 80%;
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 16px 0;
+        }
+
+        main.cards section.card.contact button {
+            background: linear-gradient(to right, #9F66FF, #DFCBFF);
+        }
+
+        main.cards section.card.shop button {
+            background: linear-gradient(to right, #3E8AFF, #BBDEFF);
+        }
+
+        main.cards section.card.about button {
+            background: linear-gradient(to right, #FE5F8F, #FFC7D9);
+        }
+
+        main.cards section.card.contact {
+            box-shadow: 20px 20px 50px -30px #DBC4FF;
+        }
+
+        main.cards section.card.shop {
+            box-shadow: 20px 20px 50px -30px #AFD6FF;
+        }
+
+        main.cards section.card.about {
+            box-shadow: 20px 20px 50px -30px #FFC1D5;
+        }
+
+
+@media screen and (max-width: 768px) {
+    .rows {
+      /*  display: flex;*/
+    /*    flex-direction: column;*/
+    
+        text-align: center;
+        align-items: center;
+    }
+  /*  section{
+        width:100%;
+    }*/
+ /*   .node {
+        display: flex;
+        width: 900px;
+         position: relative;
+        justify-content: center;
+        justify-items: center;
+    }*/
+
+ 
+    main.cards section.card img {
+        width: 100%;
+        height: 100%;
+    }
+
+    main.cards section.card {
+        margin-left: 0;
+        margin-bottom: 32px;
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+        main.cards section.card:last-child {
+            margin-bottom: 0;
+        }
+
+        main.cards section.card button {
+            font-size: 70%;
+        }
+/*
+    .org-chart2 {
+        flex-direction: column;
+        
+    }
+*/
+
+
+    div .node {
+        margin-bottom: 20px;
+    }
+
+    section {
+        width: 100%;
+    }
+/*
+    .cristiano {
+        margin-left: -100px !important;
+    }
+
+    .israel {
+        margin-left: -80px !important;
+    }
+
+    .jorge {
+        margin-left: -100px !important;
+    }
+
+    .luiz {
+        margin-left: -130px !important;
+    }
+
+    .ricardo {
+        margin-left: -100px !important;
+    }
+
+    .valeria {
+        margin-left: -100px !important;
+    }
+*/
+    .title span {
+        font-size: .9rem;
+    }
+    .menu span{
+        font-size:.7rem;
+    }
+    .container p {
+        font-size: .7rem;
+    }
+    .menu .fas fa-cogs {
+        display: none;
+    }
+}
+@media screen and (max-width: 425px) {
+
+    .node {
+        display: flex;
+        width: 470px;
+        /* position: relative;*/
+        justify-content: center;
+        justify-items: center;
+    }
+        
+    .org-chart2 {
+        flex-direction: column;
+        
+    }
+    .node.lui {
+        margin-left: -10px;
+    }
+
+        .node.ric {
+            margin-left: -5px;
+        }
+
+        .node.jor {
+            margin-left: -10px;
+        }
+
+        .node.isr {
+            margin-left: -10px;
+        }
+    .node.val {
+        margin-left: 6px;
+    }
+
+    .org-chart2.coluna {
+        margin-top: -45px;
+    }
+    .menu:hover .submenu {
+        top: 100%;
+        opacity: 1;
+        pointer-events: all;
+        z-index: 1;
+       
+    }
+    .submenu a{
+        font-size:.8rem;
+    }
+
+    #links section {
+      
+       margin-left:60px;
+      
+    }
+    .time{
+        margin-left:20px
+    }
+    .carousel-item img {
+        width: 100% !important;
+        height: 100% !important;
+    }
+}
+@media screen and (max-width: 320px) {
+    body{
+        overflow-x:hidden;
+    }
+    section{
+       width:100%;
+       overflow-x:hidden !important;
+    }
+
+    .node {
+        display: flex;
+        width:100%;
+        /* position: relative;*/
+        justify-content: center;
+        justify-items: center;
+    }
+    .node.ric{
+        margin-left:-2px;
+    }
+    .node.val {
+        margin-left: 14px;
+    }
+    .node.lui {
+        margin-left: -2px;
+    }
+    .node.jor {
+        margin-left: -2px;
+    }
+    .node.isr {
+        margin-left:-3px;
+    }
+    .org-chart2.coluna{
+        margin-top:-45px;
+    }
+    .node img{
+        width:30px;
+        height:30px;
+    }
+    .node1 img {
+        width: 40px;
+        height: 40px;
+    }
+    .title{
+        font-size:.7rem !important;
+
+    }
+    .node span{
+        font-size:.6rem !important;
+    }
+/*    .menu:hover .submenu {
+        top: 100%;
+        opacity: 1;
+        pointer-events: all;
+        z-index: 1;
+       
+    }
+
+    .submenu a {
+        font-size: .8rem;
+    }
+    .submenu img{
+        height:200px;
+    }
+
+    #links section {
+        margin-left: 8px;
+    }
+
+    .time {
+        width:100%;
+    }*/
+    .carousel-item img{
+        width:100% !important;
+        height:100% !important;
+    }
+}

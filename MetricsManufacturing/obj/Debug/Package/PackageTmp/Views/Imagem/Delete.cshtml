@@ -1,0 +1,57 @@
+﻿@model MetricsManufacturing_Base.Entidades.Imagem
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = null;
+}
+
+
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/imagens.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+<link href="~/Scripts/googlematerial.css" rel="stylesheet" />
+<link href="~/Scripts/materialize/css/materialize.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/svg-with-js.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+
+@if (TempData["Mensagem"] != null)
+{
+    <div class="alert alert-success alert-dismissible" role="alert">
+        foto adicionanda com sucesso!!
+        <button class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+<nav class="mb-3">
+    <div class="nav-wrapper green darken-3">
+        <div class="col s12">
+            <a href="@Url.Action("Index","Home")" class="breadcrumb">Home</a>
+            @*<a href="@Url.Action("Index","User")" class="breadcrumb">Usuários</a>
+                <a href="#" class="breadcrumb">Delete</a>*@
+        </div>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <div style="border:none;text-align:center">
+        <h3>Tem certeza que deseja excluir a imagem?</h3>
+
+        <div class="icon" style="text-align:center;border:none">
+            <img class="img-thumbnail" src="@Url.Action("ExibirImagem", "Imagem", new {id=Model.Id})" />
+        </div>
+        <span style="margin-bottom:25px">@Model.Nome</span>
+
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-actions no-color" style="margin-top:30px">
+                <input type="submit" value="Delete" class="btn btn-danger" />
+                @Html.ActionLink("Voltar", "Index", new { id = Model.Id }, new { @class = "btn btn-secondary" })
+            </div>
+        }
+
+    </div>
+ </div>

@@ -1,0 +1,152 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/Scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    @*<script src="https://cdn.jsdelivr.net/npm/@popper.js/core@2.9.1/dist/umd/popper.min.js"></script>*@
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container" style="display:flex;justify-content:space-between">
+            @*@Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })*@
+            @if (@Request.IsAuthenticated == true)
+            {
+                <div class="nome">
+                    <p style="margin-top:10px">Olá  @User.Identity.Name</p>
+                </div>
+
+            }
+            @*<button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">*@
+                <!--<ul class="navbar-nav flex-grow-1">-->
+                @*<li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+        <li>@Html.ActionLink("About", "Login", "Login", new { area = "" }, new { @class = "nav-link" })</li>
+          <li>@Html.ActionLink("Contact", "Index", "Imagem", new { area = "" }, new { @class = "nav-link" })</li>*@
+                @*<li>@Html.ActionLink("Orgonograma", "Orgono", "Imagem", new { area = "" }, new { @class = "nav-link" })</li>*@
+                <!--<li></li>
+        <li>
+            <a href="@Url.Action("Index", "User")">
+                <i class='fas fa-cogs' style="color: #434343">
+
+                    <span style="text-decoration: none; color: #434343 !important;font-size:1.1rem;font-weight:300">Configurações</span>
+
+                </i>
+            </a>
+
+        </li>
+    </ul>-->
+                @if (@Request.IsAuthenticated == true && ViewBag.user.ToUpper() == "ADM")
+                {
+                    <section class="col-md-5" aria-labelledby="" style="float:right !important">
+                        <ul class="menu inicio" style=" background: #F6F9FF;">
+                            <li>
+                                <i class='fas fa-cogs' style="color: #434343">
+
+                                    <span style="text-decoration: none; color: #434343 !important;font-weight:300">Configurações</span>
+
+                                    <img src="~/Imagens/arrow-down.png" />
+                                </i>
+
+
+                                <ul class="submenu layout">
+                                    <li><a href="@Url.Action("Index", "User")">Cadastro usuário</a></li>
+                                    <li><a href="@Url.Action("Index", "Imagem")">Carregar imagens</a></li>
+                                    <li><a href="@Url.Action("Create", "Upload")">Carregar arquivos</a></li>
+                                    @*<li><a href="@Url.Action("Index", "Imagem2")">Imagem</a></li>*@
+                                </ul>
+                            </li>
+                        </ul>
+
+                    </section>
+                }
+
+
+
+
+
+
+            @*</div>
+            <div class="topo" style="display:flex;">*@
+              @*<a href="#">
+                <i class='bx bx-en' style="color:#fff;">
+                    Configurações
+
+                </i>
+            </a>*@
+                @*<span style="color:#fff;text-decoration:none">configurações</span>*@
+                @if (@Request.IsAuthenticated == true)
+                {
+                    <a href="@Url.Action("Login", "Login")">
+
+                        <i class="fas fa-power-off" style=" color: #434343">
+                            <span style="text-decoration: none; color: #434343 !important;font-size:.8rem;font-weight:300">sair</span>
+
+                        </i>
+                    </a>
+                }
+                @*@if (@Request.IsAuthenticated ==)
+                {
+                    <a href="@Url.Action("Login", "Login")">
+
+                        <i class="fas fa-power-off" style=" color: #434343">
+                            <span style="text-decoration: none; color: #434343 !important;font-size:1.1rem;font-weight:300">login</span>
+
+                        </i>
+                    </a>
+                }*@
+                @*</div>*@
+        </div>
+
+    </nav>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer style="text-align:center">
+
+            <p>&copy; @DateTime.Now.Year - Portal Manufatura Sorocaba</p>
+        </footer>
+    </div>
+    @*<script type="text/javascript">
+
+            $(document).ready(function () {
+                M.AutoInit();
+                $('.dropdown-trigger').dropdown();
+                if ($("#btnsettings").length) {
+                    $("#btnsettings").on('click', function () {
+                        $(".ddpsettings").toggle();
+                    });
+                }
+            });
+        </script>*@
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+            
+<style>
+    .navbar-toggler {
+        background: #808080;
+    }
+    .nome p{
+        font-size:.7rem;
+    }
+    .menu span{
+        font-size:.7rem;
+    }
+</style>

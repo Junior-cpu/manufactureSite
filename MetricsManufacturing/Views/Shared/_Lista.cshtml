@@ -1,0 +1,29 @@
+﻿@model MetricsManufacturing_Base.Entidades.Imagem
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link href="~/Content/imagens.css" rel="stylesheet" />
+    </head>
+<body>
+    <main class="cards">
+        <section class="card contact">
+            <div class="icon">
+                <img class="img-thumbnail" src="@Url.Action("ExibirImagem", "Imagem", new {id=Model.Id})" />
+            </div>
+               <span>@Model.Nome</span>
+            <div class="btn-group">
+                @Html.ActionLink("Excluir","Delete", new { id = Model.Id }, new { @class = "btn-large waves-effect waves-light red" })
+            </div>
+        </section>
+     </main>
+</body>
+</html>
+
+
+            
+
+           
+
+

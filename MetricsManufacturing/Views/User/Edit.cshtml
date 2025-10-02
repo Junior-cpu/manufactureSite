@@ -1,0 +1,133 @@
+﻿
+@model MetricsManufacturing.Models.UsuarioModel
+
+@{ ViewBag.Title = "Settings - Edit Client";
+    Layout = null;
+}
+<link href="~/Scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+<link href="~/Scripts/googlematerial.css" rel="stylesheet" />
+<link href="~/Scripts/materialize/css/materialize.css" rel="stylesheet" />
+<link href="~/Scripts/fontawesome/css/svg-with-js.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<nav>
+    <div class="nav-wrapper green darken-3">
+        <div class="col s12">
+            <a href="@Url.Action("Index","Home") " class="breadcrumb">Home</a>
+            <a href="@Url.Action("Index","User")" class="breadcrumb">Usuários</a>
+            <a href="#" class="breadcrumb">Edit Usuários</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container white">
+    <div class="card">
+        <div class="card-title center">
+            EDIT USUÁRIO
+        </div>
+        <div class="card-panel">
+
+
+            @using (Html.BeginForm("UserUpdate", "User", FormMethod.Post, new { role = "form", id = "OptionForm" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+                <div class="row">
+
+                    <div class="input-field col s12 m4 l4">
+                        @Html.TextBoxFor(model => model.user.Id, new { id = "id", @class = "form-control", @placeholder = "Grupo", style = "display:none" })
+
+                        <i class="fas fa-pen prefix"></i>
+
+                     
+                        @Html.TextBoxFor(model => model.user.Nome, new { id = "nome", @class = "form-control", @placeholder = "Grupo", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.user.Nome, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="input-field col s12 m4 l4">
+                        <i class="fas fa-pen prefix"></i>
+
+                        @Html.TextBoxFor(model => model.user.Userflex, new { id = "userflex", @class = "form-control", @placeholder = "Grupo", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.user.Userflex, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="input-field col s12 m4 l4">
+                        <i class="fas fa-pen prefix"></i>
+
+                        @Html.TextBoxFor(model => model.user.Role, new { id = "role", @class = "form-control", @placeholder = "Grupo", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.user.Role, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn green waves-effect waves-light white-text" />
+                        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn green waves-effect waves-light" })
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $(function () {
+            $(document).on('submit', '#OptionForm', AjaxResponse);
+
+        });
+    });
+</script>
+
+
+<script type="text/javascript">
+        function AjaxResponse() {
+            var id = $('#id').val();
+            var nome = $('#nome').val();
+            var userFlex = $('#userflex').val();
+            var role = $('#role').val();
+
+
+            event.preventDefault();
+            $.ajax({
+                    url: "@Url.Action("UserUpdate", "User")",
+                type: "POST",
+
+                data: { id: id,  nome: nome,userFlex:userFlex,role:role},
+                    success: function (data) {
+                        alerta("success", "OK", " Atualizado com sucesso")
+                        setTimeout(function () {
+                            location.href = "javascript:history.back()";
+                            window.location = document.referrer;
+
+                        }, 1000);
+
+
+
+
+                    },
+                    error: function (data) {
+                        console.log("Endpoint GET request error");
+                        // console.log(error_data)
+                    }
+            });
+        }
+</script>
+<script>
+    function alerta(type, title, mensagem) {
+        Swal.fire({
+            type: type,
+            title: ' Atualizado com Sucesso',
+            text: '',
+            icon: 'success',
+            showCloseButton: true,
+            timer: 3000,
+
+        })
+    }
+</script>
